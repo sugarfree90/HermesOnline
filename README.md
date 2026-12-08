@@ -4,6 +4,8 @@
 
 **Browser-based remote SDR transceiver server and WebRTC/WebGL2 cockpit for the [Hermes-Lite 2](https://github.com/softerhardware/Hermes-Lite2).**
 
+![HermesOnline WebRTC/WebGL2 SDR Cockpit](docs/screen.jpg)
+
 ---
 
 ## A Personal Note Before You Dive In
