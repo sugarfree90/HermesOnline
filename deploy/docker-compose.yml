@@ -1,0 +1,58 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+#
+# HermesOnline — Docker Compose deployment for a Linux station host.
+#
+#   cd deploy && cp .env.example .env && $EDITOR .env
+#   docker compose up -d --build
+#   then open http://<host>:8090/ and set the station password (first start)
+#
+# Host networking is required: HL2 discovery broadcasts on 1024/udp in the
+# LAN, and WebRTC (one ICE UDP mux port) must not sit behind Docker's NAT.
+services:
+  hermes-online:
+    build:
+      context: ..
+      args:
+        VERSION: ${HERMES_VERSION:-docker}
+    image: hermes-online:latest
+    container_name: hermes-online
+    restart: unless-stopped
+    network_mode: host
+    # Steady state is ~110-130 MiB RSS at 192 kHz with one client; 384m leaves
+    # headroom for FFTW planning (--build-wisdom) and browser sessions.
+    mem_limit: ${HERMES_MEM_LIMIT:-384m}
+    memswap_limit: ${HERMES_MEM_LIMIT:-384m}
+    environment:
+      - GOMEMLIMIT=${HERMES_GOMEMLIMIT:-200MiB}
+      - GOGC=75
+      - TZ=${TZ:-UTC}
+      - HTTP_ADDR=0.0.0.0:8090
+      - HTTPS_ADDR=${HTTPS_ADDR:-0.0.0.0:8091}
+      - TLS_HOSTS=${TLS_HOSTS:-}
+      - TLS_CERT=${TLS_CERT:-}
+      - TLS_KEY=${TLS_KEY:-}
+      - WEBRTC_UDP_PORT=50000
+      - WEBRTC_TCP=${WEBRTC_TCP:-false}
+      - WEBRTC_NAT1TO1_IPS=${WEBRTC_NAT1TO1_IPS:-}
+      - WEBRTC_INTERFACES=${WEBRTC_INTERFACES:-}
+      - DATA_DIR=/data
+      # empty = the first visitor of the web UI sets the password (or none)
+      - AUTH_MODE=${AUTH_MODE:-}
+      - ADMIN_PASSWORD=${ADMIN_PASSWORD:-}
+      - ADMIN_PASSWORD_HASH=${ADMIN_PASSWORD_HASH:-}
+      - SECURE_COOKIE=${SECURE_COOKIE:-false}
+      - HL2_HOST=${HL2_HOST:-auto}
+      - HL2_SAMPLE_RATE=${HL2_SAMPLE_RATE:-192000}
+      - HERMES_INITIAL_HZ=${HERMES_INITIAL_HZ:-}
+      - HERMES_SIM=${HERMES_SIM:-false}
+      - MQTT_BROKER=${MQTT_BROKER:-tcp://127.0.0.1:1883}
+    volumes:
+      - hermes_data:/data
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "3"
+
+volumes:
+  hermes_data:

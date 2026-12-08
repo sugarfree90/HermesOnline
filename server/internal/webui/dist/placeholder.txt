@@ -1,0 +1,2 @@
+The production build copies web/dist here (make server-build) so it is
+embedded into the hermes-online binary with go:embed.

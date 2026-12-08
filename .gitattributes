@@ -1,0 +1,13 @@
+* text=auto
+
+# Built and run on Linux / WSL: keep LF even on a Windows checkout.
+*.sh       text eol=lf
+Makefile   text eol=lf
+*.go       text eol=lf
+*.c        text eol=lf
+*.h        text eol=lf
+CMakeLists.txt text eol=lf
+
+# WDSP / RNNoise runtime data
+*.bin                  binary
+native/assets/calculus binary

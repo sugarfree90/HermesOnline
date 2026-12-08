@@ -1,0 +1,61 @@
+# Binaries & Build Artifacts
+/server/hermes-online
+/server/bin/
+/server/dist/
+*.exe
+*.dll
+*.so
+*.so.*
+*.dylib
+*.a
+*.o
+*.obj
+
+# CMake / Native Builds
+/native/build/
+/native/build-*/
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+# CMake-generated Makefiles only (the top-level /Makefile is tracked)
+/native/**/Makefile
+install_manifest.txt
+
+# Node / Web Frontend
+/web/node_modules/
+/web/dist/
+/web/.vite/
+# web/dist copied in for go:embed (only the placeholder is tracked)
+/server/internal/webui/dist/*
+!/server/internal/webui/dist/placeholder.txt
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# Runtime Data & Secrets
+/data/
+*.db
+*.db-wal
+*.db-shm
+wdspWisdom*
+.env
+.env.local
+.env.*.local
+# Private environment notes / patterns (real server address etc.)
+CLAUDE.local.md
+.private-patterns.local
+*.local.md
+
+# Test & Coverage
+coverage/
+*.out
+*.test
+
+# OS & Editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.swo
+*~

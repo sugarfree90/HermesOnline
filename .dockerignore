@@ -1,0 +1,25 @@
+# Build context for the Dockerfile: sources only.
+.git
+**/node_modules
+web/dist
+web/.vite
+native/build
+native/build-*
+!native/build-wdsp.sh
+server/bin
+server/internal/webui/dist/*
+!server/internal/webui/dist/placeholder.txt
+docs
+deploy
+**/*.so
+**/*.o
+**/*.a
+**/coverage
+.env
+.env.*
+*.local
+*.local.md
+data
+wdspWisdom*
+.vscode
+.idea
